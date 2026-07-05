@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Role-Based Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<!-- LOGIN VIEW -->
+<div id="view-login">
+  <div class="brand-seal">⌘</div>
+  <h1 class="title">Role-Based</h1>
+  <p class="subtitle">Admin & User Dashboard</p>
+  <form id="login-form">
+    <div class="field">
+      <label>Email Address</label>
+      <input type="email" id="email" placeholder="admin1213@gmail.com" required>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="••••••••" required>
+    </div>
+    <div class="error-msg" id="error-msg"></div>
+    <button type="submit" class="btn-primary">Sign In</button>
+  </form>
+
+  <!-- ADMIN CREDENTIALS -->
+  <div class="hint-card">
+    <div class="role">👨‍💼 Admin Account</div>
+    <div class="cred-line">
+      <span>Email:</span>
+      <span class="mono">admin1213@gmail.com</span>
+    </div>
+    <div class="cred-line">
+      <span>Password:</span>
+      <span class="mono">admin@1213</span>
+    </div>
+  </div>
+
+  <!-- USER CREDENTIALS -->
+  <div class="hint-card">
+    <div class="role">👤 User Account</div>
+    <div class="cred-line">
+      <span>Email:</span>
+      <span class="mono">user1213@gmail.com</span>
+    </div>
+    <div class="cred-line">
+      <span>Password:</span>
+      <span class="mono">User@1213</span>
+    </div>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div id="app-shell" class="hidden">
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="app-title">
+      <div class="brand-seal">⌘</div>
+      <h1>Ledger</h1>
+      <div class="role-badge" id="role-badge">Admin</div>
+    </div>
+    <button class="logout-btn" id="logout-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+        <polyline points="16 17 21 12 16 7"></polyline>
+        <line x1="21" y1="12" x2="9" y2="12"></line>
+      </svg>
+      Logout
+    </button>
+  </div>
+
+  <!-- USER CARD -->
+  <div class="user-card">
+    <div class="user-info">
+      <div class="user-avatar" id="user-avatar">A</div>
+      <div class="user-details">
+        <h2 id="welcome-name">Admin</h2>
+        <div class="user-meta" id="user-email">admin1213@gmail.com</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div id="admin-panel" class="hidden">
+    <!-- NAVIGATION -->
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="overview">Overview</button>
+      <button class="nav-tab" data-tab="products">Products</button>
+      <button class="nav-tab" data-tab="users">Users</button>
+      <button class="nav-tab" data-tab="analytics">Analytics</button>
+    </div>
+
+    <!-- OVERVIEW SECTION -->
+    <div id="overview" class="content-section active">
+      <h2 style="margin:0 0 20px; font-size:18px;">Dashboard Overview</h2>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Products</div>
+          <div class="stat-value">34</div>
+          <div class="stat-sublabel">In inventory</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Users</div>
+          <div class="stat-value">12</div>
+          <div class="stat-sublabel">Active users</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Orders</div>
+          <div class="stat-value">156</div>
+          <div class="stat-sublabel">This month</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Revenue</div>
+          <div class="stat-value">₹45,230</div>
+          <div class="stat-sublabel">Total earnings</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS SECTION -->
+    <div id="products" class="content-section">
+      <h2 style="margin:0 0 20px; font-size:18px;">Products List</h2>
+      <div class="search-bar">
+        <input type="text" id="product-search" placeholder="Search by name or category...">
+        <span class="result-count" id="product-count"></span>
+      </div>
+      <div class="table-wrapper">
+        <table id="products-table">
+          <thead>
+            <tr>
+              <th>Product Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="products-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- USERS SECTION -->
+    <div id="users" class="content-section">
+      <h2 style="margin:0 0 20px; font-size:18px;">Users List</h2>
+      <div class="search-bar">
+        <input type="text" id="user-search" placeholder="Search by name, email or role...">
+        <span class="result-count" id="user-count"></span>
+      </div>
+      <div class="table-wrapper">
+        <table id="users-table">
+          <thead>
+            <tr>
+              <th>User Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Joined</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ANALYTICS SECTION -->
+    <div id="analytics" class="content-section">
+      <h2 style="margin:0 0 20px; font-size:18px;">Analytics Dashboard</h2>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Monthly Traffic</div>
+          <div class="stat-value">12.5K</div>
+          <div class="stat-sublabel">Page views</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Avg Session</div>
+          <div class="stat-value">4m 32s</div>
+          <div class="stat-sublabel">Per user</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Conversion Rate</div>
+          <div class="stat-value">3.2%</div>
+          <div class="stat-sublabel">This quarter</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Bounce Rate</div>
+          <div class="stat-value">28%</div>
+          <div class="stat-sublabel">Return visitors</div>
+        </div>
+      </div>
+      <h2 style="margin:0 0 10px; font-size:14px; color:var(--muted);">Traffic Trend (last 6 months)</h2>
+      <div class="bar-chart" id="traffic-chart"></div>
+    </div>
+  </div>
+
+  <!-- USER DASHBOARD -->
+  <div id="user-panel" class="hidden">
+    <!-- NAVIGATION -->
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="dashboard">Dashboard</button>
+      <button class="nav-tab" data-tab="order-history">Order History</button>
+      <button class="nav-tab" data-tab="settings">Settings</button>
+    </div>
+
+    <!-- DASHBOARD SECTION -->
+    <div id="dashboard" class="content-section active">
+      <h2 style="margin:0 0 20px; font-size:18px;">My Dashboard</h2>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">Orders</div>
+          <div class="stat-value">12</div>
+          <div class="stat-sublabel">Total orders</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Rewards</div>
+          <div class="stat-value">2,450</div>
+          <div class="stat-sublabel">Points earned</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">New Orders</div>
+          <div class="stat-value">2</div>
+          <div class="stat-sublabel">Pending</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Feedback</div>
+          <div class="stat-value">4.8/5</div>
+          <div class="stat-sublabel">Avg rating</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDER HISTORY SECTION -->
+    <div id="order-history" class="content-section">
+      <h2 style="margin:0 0 20px; font-size:18px;">Order History</h2>
+      <div id="orders-list"></div>
+    </div>
+
+    <!-- SETTINGS SECTION -->
+    <div id="settings" class="content-section">
+      <h2 style="margin:0 0 20px; font-size:18px;">Account Settings</h2>
+      <form id="settings-form" class="settings-card">
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" id="settings-name">
+        </div>
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" id="settings-email">
+        </div>
+        <div class="toggle-row">
+          <span>Email notifications</span>
+          <label class="switch">
+            <input type="checkbox" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="toggle-row">
+          <span>SMS order updates</span>
+          <label class="switch">
+            <input type="checkbox">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <button type="submit" class="btn-primary" style="margin-top:16px;">Save Preferences</button>
+        <div class="settings-save-msg" id="settings-save-msg"></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/user.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
